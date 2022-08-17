@@ -6,7 +6,13 @@ const pj = resolve(__dirname, '../package.json')
 const pkg = require(pj)
 const bundle = []
 const arb = new Arborist({ path: resolve(__dirname, '..') })
-const shouldIgnore = []
+const shouldIgnore = [
+  // XXX: find a way to ignore this using arborist logic
+  // This has native bindings so it can't get checked in
+  // but ideally we could not check in any dep of a nonprod
+  // workspace
+  'cmark-gfm',
+]
 
 arb.loadVirtual().then(tree => {
   for (const node of tree.children.values()) {
