@@ -31,6 +31,7 @@ arb.loadVirtual().then(tree => {
 package-lock.json
 CHANGELOG*
 changelog*
+ChangeLog*
 README*
 readme*
 __pycache__
